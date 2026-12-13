@@ -1,33 +1,29 @@
 # ORIGIN Review System
 
-Customer flow: pick stars -> pick service + what stood out -> choose a draft (templates, or unique AI drafts) -> edit -> "Copy & Post" -> Google review page opens, customer taps the stars, pastes, presses Post.
+Customer flow (4 steps): 1 star -> 2 service -> 3 review -> 4 Post.
+The review is copied and the Google review page opens; the customer taps the stars, pastes, and presses Post.
 (Google does not allow any website to pre-fill stars or post on a customer's behalf. This is the shortest compliant flow.)
 
-## Run
-    npm install
-    cp .env.example .env   # fill values (export them, or use: node --env-file=.env server.js)
-    node --env-file=.env server.js
-Open http://localhost:3000 . Admin funnel: /admin (any username, password = ADMIN_PASS). QR code: /qr.png
+## Files (all in the repo root)
+index.html, server.js, package.json, package-lock.json, render.yaml, .env.example, .gitignore, README.md
 
-## Deploy (free): Render.com -> New Web Service -> connect repo
-Build: `npm install`  Start: `node server.js`  Add the env vars from .env.example.
-Note: free hosts reset files on restart; for permanent stats attach a disk and set DATA_FILE.
+## Run locally
+    npm install
+    node --env-file=.env server.js      (copy .env.example to .env first)
+Open http://localhost:3000
+Admin funnel: /admin (any username, password = ADMIN_PASS). QR code: /qr.png
+
+## Deploy free on Render
+New + -> Web Service -> pick this repo.
+Build Command: npm install   Start Command: node server.js   Instance: Free
+Environment variable: ADMIN_PASS = your password (required). Nothing else is needed.
+Free services sleep after ~15 min idle (first load ~30-60 s) and files can reset on restart.
 
 ## Features
-- 5 stars x 10 honest templates, service-aware (app / website / AI / custom software)
-- "Fresh with AI": unique drafts in English / Hindi / Hinglish, grounded only in aspects the customer ticks
-- Funnel analytics (views -> ratings -> copies -> Google opened), admin dashboard
-- Optional private note to your team for any rating (additional to Google, never instead of it)
-- QR generator (/qr.png), rate limiting, input validation, XSS-safe admin
+- 5 stars x 10 honest reviews, written to match the rating and the chosen service (app / website / AI / custom software)
+- Funnel analytics (views, ratings, copies, Google opened) and an admin page
+- QR code generator (/qr.png), rate limiting, input validation, XSS-safe admin
+- Optional: ANTHROPIC_API_KEY enables a server endpoint for AI drafts (not shown on the page now)
 
-## Free hosting options
-- Render.com (full system, free web service, render.yaml included; sleeps after ~15 min idle, first load ~30-60s)
-- Koyeb / Railway trial / Fly.io (full system, free or trial tiers)
-- Static only (no AI, no stats, no admin): upload the `public` folder to Cloudflare Pages, Netlify, GitHub Pages or Vercel. Fully free, always fast.
-
-## Git + Render steps (repo root = this folder)
-    git init && git add . && git commit -m "ORIGIN review system"
-    git branch -M main
-    git remote add origin https://github.com/<you>/origin-review.git
-    git push -u origin main
-Render: New + -> Blueprint (reads render.yaml) or Web Service. Set ADMIN_PASS (required). ANTHROPIC_API_KEY is optional.
+## Static-only hosting (no stats, no admin)
+Upload just index.html to Cloudflare Pages, Netlify, GitHub Pages or Vercel.
