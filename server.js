@@ -17,7 +17,9 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const app = express();
 app.set("trust proxy", 1);
 app.use(express.json({ limit: "20kb" }));
-app.use(express.static(path.join(__dir, "public")));
+const PUB = path.join(__dir, "public");
+if (fs.existsSync(path.join(PUB, "index.html"))) app.use(express.static(PUB));
+else app.get("/", (req, res) => res.sendFile(path.join(__dir, "index.html")));
 
 // tiny in-memory rate limiter
 const hits = new Map();
