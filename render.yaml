@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: origin-review
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: ADMIN_PASS
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
